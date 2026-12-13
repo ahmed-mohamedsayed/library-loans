@@ -1,0 +1,11 @@
+{% extends "library/base.html" %}
+{% block title %}Open loans{% endblock %}
+{% block content %}
+  <div class="card">
+    <h2>Open loans</h2>
+    <p class="muted">{{ overdue_count }} of {{ loans|length }} are overdue. Loans run for 14 days, renew twice, and cost 2.00 per day late up to 30.00.</p>
+    <div id="loans">
+      {% include "library/_loan_table.html" %}
+    </div>
+  </div>
+{% endblock %}

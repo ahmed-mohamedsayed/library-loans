@@ -1,0 +1,31 @@
+{% extends "library/base.html" %}
+{% block title %}{{ member.name }}{% endblock %}
+{% block content %}
+  <p><a href="{% url 'member-list' %}">&larr; Members</a></p>
+  <div class="card">
+    <h2>{{ member.name }}</h2>
+    <p class="muted">Joined {{ member.joined_at|date:"d M Y" }} &middot; outstanding fines {{ fine }}</p>
+  </div>
+  <div class="card">
+    <h3>Loans</h3>
+    <table>
+      <thead><tr><th>Book</th><th>Borrowed</th><th>Due</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for loan in loans %}
+          <tr>
+            <td>{{ loan.copy.book.title }}</td>
+            <td>{{ loan.borrowed_at|date:"d M Y" }}</td>
+            <td>{{ loan.due_at|date:"d M Y" }}</td>
+            <td>
+              {% if loan.returned_at %}<span class="ok">returned</span>
+              {% elif loan.is_overdue %}<span class="late">{{ loan.days_overdue }} days late</span>
+              {% else %}<span class="pill">on time</span>{% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4" class="muted">No loans yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

@@ -1,0 +1,25 @@
+<tr id="loan-{{ loan.pk }}">
+  <td>{{ loan.copy.book.title }}</td>
+  <td class="muted">{{ loan.copy.code }}</td>
+  <td><a href="{% url 'member-detail' loan.member.pk %}">{{ loan.member.name }}</a></td>
+  <td>{{ loan.due_at|date:"d M Y" }}</td>
+  <td>
+    {% if loan.returned_at %}
+      <span class="ok">returned {{ loan.returned_at|date:"d M" }}</span>
+    {% elif loan.is_overdue %}
+      <span class="late">{{ loan.days_overdue }} days late &middot; fine {{ loan.fine }}</span>
+    {% else %}
+      <span class="pill">{{ loan.renewals }} renewal{{ loan.renewals|pluralize }}</span>
+    {% endif %}
+  </td>
+  <td>
+    {% if not loan.returned_at %}
+      <div class="row">
+        <button class="ghost" hx-post="{% url 'loan-renew' loan.pk %}" hx-target="#loan-{{ loan.pk }}" hx-swap="outerHTML"
+          {% if not loan.can_renew %}disabled{% endif %}>Renew</button>
+        <button hx-post="{% url 'loan-return' loan.pk %}" hx-target="#loan-{{ loan.pk }}" hx-swap="outerHTML">Return</button>
+      </div>
+      {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    {% endif %}
+  </td>
+</tr>

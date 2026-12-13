@@ -1,0 +1,24 @@
+<tr id="book-{{ book.pk }}">
+  <td>{{ book.title }}</td>
+  <td class="muted">{{ book.author }}</td>
+  <td>
+    {% if book.available %}<span class="ok">{{ book.available }} of {{ book.total }}</span>
+    {% else %}<span class="late">all out</span>{% endif %}
+  </td>
+  <td>
+    {% if book.available %}
+      <form class="row" hx-post="{% url 'lend' book.pk %}" hx-target="#book-{{ book.pk }}" hx-swap="outerHTML">
+        {% csrf_token %}
+        <select name="member">
+          {% for member in members %}
+            <option value="{{ member.pk }}">{{ member.name }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit">Lend</button>
+      </form>
+    {% else %}
+      <span class="muted">waiting for a return</span>
+    {% endif %}
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  </td>
+</tr>

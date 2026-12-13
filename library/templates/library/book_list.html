@@ -1,0 +1,15 @@
+{% extends "library/base.html" %}
+{% block title %}Books{% endblock %}
+{% block content %}
+  <div class="card">
+    <form hx-get="{% url 'book-list' %}" hx-target="#books" hx-swap="innerHTML"
+          hx-trigger="keyup changed delay:300ms" class="row">
+      <input type="search" name="q" value="{{ query }}" placeholder="Search title or author" style="flex:1">
+    </form>
+  </div>
+  <div class="card">
+    <div id="books">
+      {% include "library/_book_table.html" %}
+    </div>
+  </div>
+{% endblock %}

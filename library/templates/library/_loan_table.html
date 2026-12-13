@@ -1,0 +1,12 @@
+<table>
+  <thead>
+    <tr><th>Book</th><th>Copy</th><th>Member</th><th>Due</th><th>Status</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    {% for loan in loans %}
+      {% include "library/_loan_row.html" %}
+    {% empty %}
+      <tr><td colspan="6" class="muted">Nothing is out on loan.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
